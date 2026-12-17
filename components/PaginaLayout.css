@@ -1,11 +1,116 @@
-.layout {
-  display: flex;
-  min-height: calc(100vh - 70px);
+
+/* Layout geral */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
 }
 
+#root {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+
+.layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Menu lateral */
+
+.container-menu {
+    width: 250px;
+    flex: 0 0 250px;
+}
+
+.menu-lateral {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 250px;
+    height: calc(100vh - 70px);
+    overflow-y: auto;
+}
+
+/* Cabeçalho */
+
+.cabecalho {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1002;
+}
+
+/* Conteúdo */
+
 .conteudoLayout {
-  flex: 1;
-  min-width: 0;
-  padding: 24px;
-  background-color: #f8f9fa;
+    flex: 1;
+    min-width: 0;
+    margin-left: 50px;
+    padding: 90px 20px 20px;
+    box-sizing: border-box;
+}
+
+/* Botão mobile */
+
+.botao-menu {
+    padding: 10px;
+    display: none;
+}
+
+/* Smartphone */
+
+@media (max-width: 768px) {
+
+    .layout {
+        display: block;
+    }
+
+    .container-menu {
+        position: fixed;
+        top: 0;
+        left: -280px;
+        width: 250px;
+        height: 100vh;
+        z-index: 1001;
+        transition: left 0.3s ease;
+    }
+
+    .container-menu.menu-aberto {
+        left: 0;
+    }
+
+    .container-menu .menu-lateral {
+        position: relative;
+        top: 70px;
+        width: 250px;
+        height: calc(100vh - 70px);
+    }
+
+    .botao-menu {
+        display: block;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 1003;
+    }
+
+    .fundo-menu {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+    }
+
+    .conteudoLayout {
+        width: 100%;
+        margin-left: 0;
+        padding: 90px 15px 15px;
+    }
 }

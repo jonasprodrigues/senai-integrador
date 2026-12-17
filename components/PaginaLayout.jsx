@@ -1,60 +1,56 @@
+
+import { useState } from 'react'
 import Cabecalho from './Cabecalho'
 import MenuLateral from './MenuLateral'
 import './PaginaLayout.css'
-import Botao from './Botao'
-import CampoTexto from './CampoTexto'
-import reactLogo from '../assets/react.svg'
-
-import { useState } from 'react'
 
 function PaginaLayout({ children }) {
-    const [count, setCount] = useState(0)
 
-  
-  return (
-    <>
-      <Cabecalho />
+    const [menuAberto, setMenuAberto] = useState(false)
 
-      <div className="layout">
-        <MenuLateral />
+    function fecharMenu() {
+        setMenuAberto(false)
+    }
 
-        <main className="conteudoLayout">
-          {children}
-        </main>
-      </div>
-            
-      <CampoTexto
-      label="Cadastre seu E-mail para receber nossas
-      novidades:"
-      tipo="email"
-      />
-      <Botao>Cadastrar</Botao>
-      <div>
-      
-        <a href="https://vite.dev" target="_blank">
-          
-        </a>
-        <a href="https://react.dev" target="_blank">
+    function alternarMenu() {
+        setMenuAberto(!menuAberto)
+    }
 
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
+    
+    return (
+        <>
+            <Cabecalho />
 
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+            <div className="layout">
 
-      
-    </>
-  )
+                {/* {!menuAberto && (  */}
+                  <button
+                      className="botao-menu"
+                      onClick={alternarMenu}
+                      aria-label="Abrir menu"
+                  >
+                      ☰
+                  </button>
+                {/*  )}  */}
+                
+                {menuAberto && (
+                    <div
+                        className="fundo-menu"
+                        onClick={fecharMenu}
+                    />
+                )}
+
+                <div className={`container-menu ${menuAberto ? 'menu-aberto' : ''}`}>
+                    <MenuLateral fecharMenu={fecharMenu} />
+                </div>
+
+                <main className="conteudoLayout">
+                    {children}
+                </main>
+
+            </div>
+        </>
+    )
 }
 
 export default PaginaLayout
